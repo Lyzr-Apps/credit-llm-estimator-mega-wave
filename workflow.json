@@ -1,0 +1,95 @@
+{
+  "workflow_name": "Lyzr Credit Cost Calculator",
+  "workflow_description": "Single-agent workflow for analyzing Lyzr architecture options and calculating credit costs based on use case requirements",
+  "created_at": "2026-01-04T00:00:00Z",
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "Input",
+        "label": "Problem Statement & Usage Parameters",
+        "nodeCategory": "input",
+        "position": {
+          "x": 100,
+          "y": 100
+        }
+      },
+      {
+        "id": "cost_analyzer_agent",
+        "type": "Agent",
+        "label": "Architecture Cost Analyzer Agent",
+        "nodeCategory": "agent",
+        "position": {
+          "x": 400,
+          "y": 100
+        },
+        "agent_details": {
+          "agent_id": "695ac0e3457887dd859fa027",
+          "agent_name": "Architecture Cost Analyzer Agent",
+          "description": "Analyzes problem statements to determine optimal Lyzr agent architecture (single/manager-subagent/multi-agent), estimates component requirements (agents, sessions, KB, RAI, tools, memory), calculates token usage based on complexity, and generates detailed cost breakdown using Lyzr pricing structure",
+          "agent_role": "Expert Lyzr Solution Architect",
+          "agent_goal": "Analyze customer use cases and determine the most cost-effective agent architecture while providing accurate credit cost calculations",
+          "provider": "OpenAI",
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 1,
+          "tool_configs": []
+        }
+      },
+      {
+        "id": "cost_breakdown_output",
+        "type": "Output",
+        "label": "Cost Breakdown & Architecture Recommendation",
+        "nodeCategory": "end",
+        "position": {
+          "x": 700,
+          "y": 100
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "user_input",
+        "target": "cost_analyzer_agent"
+      },
+      {
+        "source": "cost_analyzer_agent",
+        "target": "cost_breakdown_output"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "695ac0e3457887dd859fa027",
+      "agent_name": "Architecture Cost Analyzer Agent",
+      "agent_type": "Single",
+      "description": "Analyzes problem statements to determine optimal Lyzr agent architecture (single/manager-subagent/multi-agent), estimates component requirements (agents, sessions, KB, RAI, tools, memory), calculates token usage based on complexity, and generates detailed cost breakdown using Lyzr pricing structure",
+      "agent_role": "Expert Lyzr Solution Architect",
+      "agent_goal": "Analyze customer use cases and determine the most cost-effective agent architecture while providing accurate credit cost calculations",
+      "status": "created",
+      "configuration": {
+        "provider_id": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "tool_configs": [],
+        "managed_agents": []
+      },
+      "response_schema_file": "/app/project/response_schemas/architecture_cost_analyzer_agent_response.json",
+      "test_status": "passed",
+      "test_date": "2026-01-04T00:00:00Z"
+    }
+  ],
+  "workflow_type": "Single Agent",
+  "total_agents": 1,
+  "manager_agents": [],
+  "sub_agents": [],
+  "knowledge_bases": [],
+  "tools_configured": [],
+  "status": "ready_for_deployment",
+  "next_steps": [
+    "UI Generator will create the React Flow interface",
+    "Deploy the workflow to production",
+    "Monitor agent performance and cost accuracy"
+  ]
+}

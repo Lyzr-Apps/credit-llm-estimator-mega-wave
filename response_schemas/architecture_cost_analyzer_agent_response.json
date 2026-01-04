@@ -1,0 +1,159 @@
+{
+  "agent_name": "Architecture Cost Analyzer Agent",
+  "agent_id": "695ac0e3457887dd859fa027",
+  "agent_purpose": "calculator",
+  "description": "Provides cost breakdown and architecture recommendations for Lyzr solutions based on use case analysis, including setup costs, per-session costs, monthly projections, and optimization recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "architecture": {
+        "pattern": "string",
+        "agents_count": "number",
+        "reasoning": "string"
+      },
+      "components": {
+        "agents": "number",
+        "knowledge_bases": "number",
+        "rai_instances": "number",
+        "tools": [
+          "string"
+        ],
+        "memory_enabled": "boolean"
+      },
+      "token_estimation": {
+        "input_tokens_per_session": "number",
+        "output_tokens_per_session": "number",
+        "reasoning": "string"
+      },
+      "cost_breakdown": {
+        "setup_costs": {
+          "agents": "number",
+          "knowledge_bases": "number",
+          "rai": "number",
+          "tools": "number",
+          "memory": "number",
+          "total_setup": "number"
+        },
+        "per_session_costs": {
+          "model_used": "string",
+          "input_cost": "number",
+          "output_cost": "number",
+          "total_per_session": "number"
+        },
+        "monthly_projection": {
+          "monthly_sessions": "number",
+          "total_monthly_cost": "number",
+          "breakdown": "string"
+        }
+      },
+      "recommendations": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "architecture": {
+        "pattern": "Single Agent",
+        "agents_count": 1,
+        "reasoning": "The use case primarily involves answering FAQs from a documentation source, maintaining conversation history, and integrating with Slack. This is a straightforward workflow handled cost-effectively by a single agent with required integrations and memory enabled."
+      },
+      "components": {
+        "agents": 1,
+        "knowledge_bases": 1,
+        "rai_instances": 0,
+        "tools": [
+          "slack"
+        ],
+        "memory_enabled": true
+      },
+      "token_estimation": {
+        "input_tokens_per_session": 360,
+        "output_tokens_per_session": 240,
+        "reasoning": "Base FAQ/Lookup case is estimated at 300 input / 200 output tokens per session. Enabling memory for conversational context adds a 20% overhead: (300+200)*0.2=100 tokens extra (split proportionally: input ~60, output ~40)."
+      },
+      "cost_breakdown": {
+        "setup_costs": {
+          "agents": 2.0,
+          "knowledge_bases": 5.0,
+          "rai": 0.0,
+          "tools": 1.5,
+          "memory": 2.0,
+          "total_setup": 10.5
+        },
+        "per_session_costs": {
+          "model_used": "GPT-5-Mini",
+          "input_cost": 0.00108,
+          "output_cost": 0.00288,
+          "total_per_session": 0.00396
+        },
+        "monthly_projection": {
+          "monthly_sessions": 3000,
+          "total_monthly_cost": 22.38,
+          "breakdown": "Setup amortized: $10.50/1 month = $10.50 + Per-session (3000*$0.00396) = $11.88; Total: $22.38"
+        }
+      },
+      "recommendations": "GPT-5-Mini is cost-effective for FAQ/chatbot use. Review token usage to minimize verbose answers. Consider batching Slack notifications to reduce tool invocations if volume increases."
+    },
+    "metadata": {
+      "agent_name": "Architecture Cost Analyzer Agent",
+      "timestamp": "2024-06-13T23:40:39Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "architecture": {
+        "pattern": "Single Agent",
+        "agents_count": 1,
+        "reasoning": "The use case primarily involves answering FAQs from a documentation source, maintaining conversation history, and integrating with Slack. This is a straightforward workflow handled cost-effectively by a single agent with required integrations and memory enabled."
+      },
+      "components": {
+        "agents": 1,
+        "knowledge_bases": 1,
+        "rai_instances": 0,
+        "tools": [
+          "slack"
+        ],
+        "memory_enabled": true
+      },
+      "token_estimation": {
+        "input_tokens_per_session": 360,
+        "output_tokens_per_session": 240,
+        "reasoning": "Base FAQ/Lookup case is estimated at 300 input / 200 output tokens per session. Enabling memory for conversational context adds a 20% overhead: (300+200)*0.2=100 tokens extra (split proportionally: input ~60, output ~40)."
+      },
+      "cost_breakdown": {
+        "setup_costs": {
+          "agents": 2.0,
+          "knowledge_bases": 5.0,
+          "rai": 0.0,
+          "tools": 1.5,
+          "memory": 2.0,
+          "total_setup": 10.5
+        },
+        "per_session_costs": {
+          "model_used": "GPT-5-Mini",
+          "input_cost": 0.00108,
+          "output_cost": 0.00288,
+          "total_per_session": 0.00396
+        },
+        "monthly_projection": {
+          "monthly_sessions": 3000,
+          "total_monthly_cost": 22.38,
+          "breakdown": "Setup amortized: $10.50/1 month = $10.50 + Per-session (3000*$0.00396) = $11.88; Total: $22.38"
+        }
+      },
+      "recommendations": "GPT-5-Mini is cost-effective for FAQ/chatbot use. Review token usage to minimize verbose answers. Consider batching Slack notifications to reduce tool invocations if volume increases."
+    },
+    "metadata": {
+      "agent_name": "Architecture Cost Analyzer Agent",
+      "timestamp": "2024-06-13T23:40:39Z"
+    }
+  },
+  "test_timestamp": "2026-01-04T19:35:33.972103",
+  "test_passed": true
+}
